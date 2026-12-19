@@ -790,7 +790,7 @@
         { label: "LinkedIn", url: "https://linkedin.com/in/muhammad-amin" },
         { label: "WhatsApp", url: "https://wa.me/62895383189955" },
         { label: "GitHub", url: "[isi nanti]" },
-        { label: "Email", url: "mailto:wijayaamin33@gmail.com" }
+        { label: "Email", url: "#contact" }
       ],
       skillsDesc: "Teknologi inti yang saya gunakan untuk merancang perangkat keras IoT, model AI, dan sistem web real-time.",
       skills: [
@@ -919,7 +919,7 @@
 
       // Socials
       const socialHtml = data.socials.map(s =>
-        `<a class="social-pill" href="${s.url}" target="_blank" rel="noopener">${s.label}</a>`
+        `<a class="social-pill" href="${s.url}"${s.url.startsWith("#") ? "" : ' target="_blank" rel="noopener"'}>${s.label}</a>`
       ).join("");
       document.getElementById("heroSocials").innerHTML = socialHtml;
       document.getElementById("footerSocials").innerHTML = socialHtml;
