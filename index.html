@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Muhammad Amin — IoT & Smart Systems Developer</title>
+  <meta name="description" content="Portofolio Muhammad Amin, Mahasiswa Informatika (IPK 4.00/4.00) fokus pada IoT, ESP32, Python, Machine Learning, dan Cloud AWS EC2.">
+
+  <!-- Favicons -->
+  <link href="assets/img/favicon.png" rel="icon">
+  <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon">
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Poppins:wght@400;500;600;700;800&family=Raleway:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Vendor CSS Files (FolioOne) -->
+  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="assets/vendor/aos/aos.css" rel="stylesheet">
+  <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
+  <link href="assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
+
+  <!-- Main CSS File (FolioOne) -->
+  <link href="assets/css/main.css" rel="stylesheet">
+
+  <style>
+    html { scroll-behavior: smooth; }
+    .header .container { gap: 16px; }
+    .header .logo .sitename { font-size: 1.05rem; white-space: nowrap; }
+    .navmenu ul { gap: 4px; }
+    .navmenu a { white-space: nowrap; }
+    .brand-logo-svg {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--accent-color, #1387c1);
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .project-card-custom {
+      background: var(--surface-color, #141c24);
+      color: var(--default-color, #f1f5f9);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 16px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+    .project-card-custom:hover {
+      transform: translateY(-6px);
+      border-color: var(--accent-color, #1387c1);
+    }
+    .project-card-custom h5 { color: var(--heading-color, #ffffff); }
+    .project-thumb-custom {
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      background: #0f172a;
+    }
+    .project-thumb-custom img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .skill-card-custom, .exp-card-custom, .cert-card-custom {
+      background: var(--surface-color, #141c24);
+      color: var(--default-color, #f1f5f9);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 16px;
+      padding: 24px;
+      height: 100%;
+    }
+    .skill-card-custom h5, .exp-card-custom h4, .cert-card-custom h6 {
+      color: var(--heading-color, #ffffff);
+    }
+    .skill-card-custom p, .exp-card-custom li, .cert-card-custom small {
+      color: #cbd5e1 !important;
+      opacity: 1 !important;
+    }
+    .exp-card-custom {
+      border-left: 4px solid var(--accent-color, #1387c1);
+    }
+    .stat-box-custom {
+      background: var(--surface-color, #141c24);
+      color: var(--default-color, #f1f5f9);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 14px;
+      padding: 18px;
+      text-align: center;
+    }
+    .stat-box-custom h3 {
+      color: var(--accent-color, #38bdf8);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .stat-box-custom small {
+      color: #cbd5e1;
+    }
+  </style>
+</head>
+
+<body class="index-page">
+
+  <!-- Header -->
+  <header id="header" class="header d-flex align-items-center light-background sticky-top">
+    <div class="container position-relative d-flex align-items-center justify-content-between">
+
+      <a href="#hero" class="logo d-flex align-items-center gap-2 me-auto me-xl-0">
+        <span class="brand-logo-svg" aria-label="MA Logo">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="6" y="6" width="12" height="12" rx="3" />
+            <path d="M9 15V9l3 3.5L15 9v6" />
+            <path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4" />
+          </svg>
+        </span>
+        <h1 class="sitename mb-0">Muhammad Amin</h1>
+      </a>
+
+      <nav id="navmenu" class="navmenu">
+        <ul>
+          <li><a href="#hero" class="active">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#portfolio">Portfolio</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+        <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+      </nav>
+
+      <div class="d-flex align-items-center gap-2 flex-shrink-0">
+        <a href="CV_Muhammad_Amin_IoT_Smart_Systems_Developer.docx" download="CV_Muhammad_Amin_IoT_Smart_Systems_Developer.docx" class="btn btn-primary btn-sm px-3 py-2 rounded-pill text-nowrap">
+          <i class="bi bi-download me-1"></i> Download CV
+        </a>
+        <div class="header-social-links d-none d-xxl-flex">
+          <a href="https://www.linkedin.com/in/muhammad-amin11-2278372a0" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+          <a href="https://github.com/amin1105" target="_blank" rel="noopener" aria-label="GitHub"><i class="bi bi-github"></i></a>
+          <a href="https://wa.me/62895383189955" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="bi bi-whatsapp"></i></a>
+        </div>
+      </div>
+
+    </div>
+  </header>
+
+  <main class="main">
+
+    <!-- Hero Section -->
+    <section id="hero" class="hero section">
+      <div class="container" data-aos="fade-up" data-aos-delay="100">
+        <div class="row gy-4 align-items-center">
+          <div class="col-lg-6 order-2 order-lg-1">
+            <div class="hero-content">
+              <h1 data-aos="fade-up" data-aos-delay="200">Hello, I'm <span class="highlight">Muhammad Amin</span></h1>
+              <h2 data-aos="fade-up" data-aos-delay="300">
+                <span class="typed" data-typed-items="IoT &amp; Smart Systems Developer, Embedded Systems Builder, Python &amp; FastAPI Developer, Machine Learning Enthusiast"></span>
+              </h2>
+              <p data-aos="fade-up" data-aos-delay="400">
+                Mahasiswa Informatika (IPK 4.00/4.00) yang berfokus pada pengembangan sistem IoT, Machine Learning, dan backend cloud real-time. Berpengalaman membangun solusi pemantauan multi-sensor berbasis ESP32, Python, dan AWS EC2 untuk lingkungan dan pertanian.
+              </p>
+              <div class="hero-actions" data-aos="fade-up" data-aos-delay="500">
+                <a href="#portfolio" class="btn btn-primary">Lihat Karya</a>
+                <a href="#contact" class="btn btn-outline">Hubungi Saya</a>
+              </div>
+              <div class="social-links" data-aos="fade-up" data-aos-delay="600">
+                <a href="https://www.linkedin.com/in/muhammad-amin11-2278372a0" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+                <a href="https://github.com/amin1105" target="_blank" rel="noopener" aria-label="GitHub"><i class="bi bi-github"></i></a>
+                <a href="https://wa.me/62895383189955" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="bi bi-whatsapp"></i></a>
+                <a href="#contact" aria-label="Email"><i class="bi bi-envelope"></i></a>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-6 order-1 order-lg-2">
+            <div class="hero-image" data-aos="zoom-in" data-aos-delay="300">
+              <div class="image-wrapper">
+                <img src="profile.jpeg" alt="Muhammad Amin" class="img-fluid">
+                <div class="floating-elements">
+                  <div class="floating-card design" data-aos="fade-left" data-aos-delay="700">
+                    <i class="bi bi-cpu"></i>
+                    <span>IoT &amp; ESP32</span>
+                  </div>
+                  <div class="floating-card code" data-aos="fade-right" data-aos-delay="800">
+                    <i class="bi bi-code-slash"></i>
+                    <span>Python &amp; AI</span>
+                  </div>
+                  <div class="floating-card creativity" data-aos="fade-up" data-aos-delay="900">
+                    <i class="bi bi-cloud-check"></i>
+                    <span>AWS &amp; MQTT</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section">
+      <div class="container" data-aos="fade-up">
+        <div class="section-title">
+          <h2>About</h2>
+          <p>Mahasiswa Informatika • IPK 4.00/4.00</p>
+        </div>
+        <div class="row gy-4 align-items-center">
+          <div class="col-lg-5">
+            <img src="profile.jpeg" alt="Muhammad Amin" class="img-fluid rounded-4 shadow">
+          </div>
+          <div class="col-lg-7">
+            <h3 class="mb-3">Menggabungkan Hardware IoT, AI, dan Cloud untuk Solusi Nyata</h3>
+            <p class="mb-4">
+              Saya adalah mahasiswa S1 Informatika di Institut Teknologi &amp; Bisnis PalcomTech Palembang (Angkatan 2024 – Perkiraan Lulus 2027). Saya terbiasa merancang sistem pemantauan real-time berbasis multi-sensor, logika fuzzy, dan cloud AWS EC2, serta terlatih menyampaikan konsep teknis secara sederhana melalui pengalaman mengajar Matematika/IPA dan mendirikan ekstrakurikuler Taekwondo.
+            </p>
+            <div class="row g-3 mb-4">
+              <div class="col-sm-4">
+                <div class="stat-box-custom">
+                  <h3>4.00</h3>
+                  <small>IPK / 4.00</small>
+                </div>
+              </div>
+              <div class="col-sm-4">
+                <div class="stat-box-custom">
+                  <h3>3</h3>
+                  <small>Proyek Utama</small>
+                </div>
+              </div>
+              <div class="col-sm-4">
+                <div class="stat-box-custom">
+                  <h3>30+</h3>
+                  <small>Siswa &amp; Anggota Dibina</small>
+                </div>
+              </div>
+            </div>
+            <a href="#contact" class="btn btn-primary">Ajak Kerja Sama</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="section">
+      <div class="container" data-aos="fade-up">
+        <div class="section-title">
+          <h2>Skills &amp; Tools</h2>
+          <p>Teknologi inti yang saya gunakan untuk merancang perangkat keras IoT, model AI, dan sistem web real-time.</p>
+        </div>
+        <div class="row g-4">
+          <div class="col-md-6 col-lg-4">
+            <div class="skill-card-custom">
+              <h5><i class="bi bi-cpu text-info me-2"></i>ESP32 &amp; Multi-Sensor</h5>
+              <p class="small opacity-75 mb-3">Hardware &amp; Embedded (DHT22, MQ Series)</p>
+              <div class="progress" style="height: 8px;"><div class="progress-bar" style="width: 90%"></div></div>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <div class="skill-card-custom">
+              <h5><i class="bi bi-filetype-py text-info me-2"></i>Python &amp; FastAPI</h5>
+              <p class="small opacity-75 mb-3">Backend &amp; Data Processing</p>
+              <div class="progress" style="height: 8px;"><div class="progress-bar" style="width: 88%"></div></div>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <div class="skill-card-custom">
+              <h5><i class="bi bi-diagram-3 text-info me-2"></i>Machine Learning &amp; Fuzzy</h5>
+              <p class="small opacity-75 mb-3">Fuzzy Tsukamoto &amp; Prediksi</p>
+              <div class="progress" style="height: 8px;"><div class="progress-bar" style="width: 85%"></div></div>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <div class="skill-card-custom">
+              <h5><i class="bi bi-window-stack text-info me-2"></i>Laravel, PHP &amp; SQL</h5>
+              <p class="small opacity-75 mb-3">Full-Stack Web Development</p>
+              <div class="progress" style="height: 8px;"><div class="progress-bar" style="width: 85%"></div></div>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <div class="skill-card-custom">
+              <h5><i class="bi bi-cloud-arrow-up text-info me-2"></i>AWS EC2 &amp; MQTT</h5>
+              <p class="small opacity-75 mb-3">Cloud Computing &amp; Mosquitto</p>
+              <div class="progress" style="height: 8px;"><div class="progress-bar" style="width: 82%"></div></div>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-4">
+            <div class="skill-card-custom">
+              <h5><i class="bi bi-filetype-html text-info me-2"></i>HTML &amp; CSS</h5>
+              <p class="small opacity-75 mb-3">Front-End Web</p>
+              <div class="progress" style="height: 8px;"><div class="progress-bar" style="width: 85%"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section id="portfolio" class="section">
+      <div class="container" data-aos="fade-up">
+        <div class="section-title">
+          <h2>Featured Projects</h2>
+          <p>Klik kartu proyek untuk melihat detail masalah, proses, tools, dan dampaknya.</p>
+        </div>
+        <div class="row g-4" id="projectsContainer"></div>
+      </div>
+    </section>
+
+    <!-- Experience & Certifications Section -->
+    <section id="experience" class="section">
+      <div class="container" data-aos="fade-up">
+        <div class="section-title">
+          <h2>Experience &amp; Certifications</h2>
+          <p>Pengalaman organisasi, kepemimpinan, pengajaran, serta sertifikasi dan prestasi.</p>
+        </div>
+        <div class="row g-4 mb-5">
+          <div class="col-lg-6">
+            <div class="exp-card-custom">
+              <span class="badge bg-primary mb-2">2020 - Sekarang</span>
+              <h4>Pendiri &amp; Pelatih</h4>
+              <p class="text-info fw-semibold mb-2">Ekstrakurikuler Taekwondo Tingkat SMA (SMAN 16 Palembang)</p>
+              <ul class="small opacity-75 mb-0">
+                <li class="mb-2">Mendirikan ekstrakurikuler Taekwondo tingkat SMA dengan menyusun kurikulum latihan terstruktur untuk membina kemampuan fisik dan kedisiplinan 15 anggota aktif selama 1 jam per sesi.</li>
+                <li>Melatih teknik bela diri dan kepemimpinan secara rutin melalui evaluasi berkala untuk meningkatkan kesiapan ujian kenaikan tingkat bagi 14 peserta didik.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <div class="exp-card-custom">
+              <span class="badge bg-primary mb-2">2024 - Sekarang</span>
+              <h4>Tutor Privat Matematika &amp; IPA</h4>
+              <p class="text-info fw-semibold mb-2">Tingkat SMP</p>
+              <ul class="small opacity-75 mb-0">
+                <li>Membimbing 15 siswa kelas 7 dan 8 SMP dalam pembelajaran Matematika dan IPA menggunakan modul belajar terstruktur untuk meningkatkan pemahaman konsep dan hasil evaluasi, dengan durasi mengajar 3 jam per pertemuan selama 1 semester.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="row g-3">
+          <div class="col-md-6 col-lg-3">
+            <div class="cert-card-custom">
+              <span class="badge bg-secondary mb-2">2026</span>
+              <h6>Bootcamp Machine Learning</h6>
+              <small class="opacity-75">PalComTech Eduhub</small>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-3">
+            <div class="cert-card-custom">
+              <span class="badge bg-secondary mb-2">2026</span>
+              <h6>Belajar Machine Learning untuk Pemula</h6>
+              <small class="opacity-75">Dicoding Indonesia</small>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-3">
+            <div class="cert-card-custom">
+              <span class="badge bg-secondary mb-2">2026</span>
+              <h6>Spec-Driven Development dengan Kiro</h6>
+              <small class="opacity-75">Dicoding Indonesia</small>
+            </div>
+          </div>
+          <div class="col-md-6 col-lg-3">
+            <div class="cert-card-custom">
+              <span class="badge bg-secondary mb-2">2019</span>
+              <h6>Pemegang Tingkat Sabuk Hitam Taekwondo</h6>
+              <small class="opacity-75">Taekwondo (SMAN 16 Palembang)</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section">
+      <div class="container" data-aos="fade-up">
+        <div class="p-5 rounded-4 text-center" style="background: var(--surface-color, #1a222b); border: 1px solid rgba(255,255,255,0.1);">
+          <h2 class="mb-3">Punya proyek atau lowongan?</h2>
+          <p class="opacity-75 mb-4 mx-auto" style="max-width: 560px;">
+            Terbuka untuk kolaborasi proyek IoT, Smart Systems, Machine Learning, maupun kesempatan magang.
+          </p>
+          <div class="d-flex justify-content-center gap-3 flex-wrap">
+            <a href="https://mail.google.com/mail/?view=cm&to=wijayaamin33@gmail.com" target="_blank" rel="noopener" class="btn btn-primary px-4 py-2">
+              <i class="bi bi-envelope me-1"></i> Kirim Email (Gmail)
+            </a>
+            <button id="copyEmailBtn" type="button" class="btn btn-outline-light px-4 py-2">
+              <i class="bi bi-clipboard me-1"></i> Salin Email
+            </button>
+            <a href="https://wa.me/62895383189955" target="_blank" rel="noopener" class="btn btn-outline-info px-4 py-2">
+              <i class="bi bi-whatsapp me-1"></i> Hubungi via WhatsApp
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer id="footer" class="footer">
+    <div class="container">
+      <div class="copyright text-center">
+        <p>© <span>Copyright</span> <strong class="px-1 sitename">Muhammad Amin</strong> <span>All Rights Reserved</span></p>
+      </div>
+      <div class="social-links d-flex justify-content-center">
+        <a href="https://www.linkedin.com/in/muhammad-amin11-2278372a0" target="_blank" rel="noopener"><i class="bi bi-linkedin"></i></a>
+        <a href="https://github.com/amin1105" target="_blank" rel="noopener"><i class="bi bi-github"></i></a>
+        <a href="https://wa.me/62895383189955" target="_blank" rel="noopener"><i class="bi bi-whatsapp"></i></a>
+        <a href="#contact"><i class="bi bi-envelope"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Project Detail Modal -->
+  <div class="modal fade" id="projectModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content bg-dark text-light border-secondary">
+        <div class="modal-header border-secondary">
+          <div>
+            <small class="text-info fw-semibold" id="modalCat"></small>
+            <h5 class="modal-title" id="modalTitle"></h5>
+          </div>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <div class="mb-3" id="modalMeta"></div>
+          <p><strong class="text-info">Masalah:</strong><br><span id="modalProblem"></span></p>
+          <p><strong class="text-info">Proses &amp; Tools:</strong><br><span id="modalProcess"></span></p>
+          <p class="mb-0"><strong class="text-info">Dampak &amp; Angka:</strong><br><span id="modalImpact"></span></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scroll Top -->
+  <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+
+  <!-- Preloader -->
+  <div id="preloader"></div>
+
+  <!-- Vendor JS Files (FolioOne) -->
+  <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/vendor/aos/aos.js"></script>
+  <script src="assets/vendor/typed.js/typed.umd.js"></script>
+  <script src="assets/vendor/glightbox/js/glightbox.min.js"></script>
+
+  <!-- Main JS File (FolioOne) -->
+  <script src="assets/js/main.js"></script>
+
+  <script>
+    const PROJECTS = [
+      {
+        title: "S-HABITAT",
+        category: "IoT & Fuzzy Logic",
+        year: "2026",
+        role: "Founder / Full-Stack & IoT Developer",
+        image: "Shabitat.png",
+        problem: "Pemilik kos kesulitan memantau kelayakan huni ruangan secara otomatis dan real-time.",
+        process: "Merancang sistem penilaian kelayakan huni menggunakan ESP32, DHT22, Sensor MQ Series, Fuzzy Tsukamoto, serta backend Python & FastAPI.",
+        impact: "Memantau kondisi ruangan otomatis berbasis 5 sensor dengan klasifikasi status real-time."
+      },
+      {
+        title: "GrainbreathAI",
+        category: "IoT, ML & Cloud",
+        year: "2026",
+        role: "Founder / Full-Stack & IoT Developer",
+        image: "grainbreath.jpeg",
+        problem: "Petani dan pemilik gudang membutuhkan pemantauan suhu serta kelembapan untuk menjaga kualitas simpan jagung.",
+        process: "Mengembangkan sistem monitoring real-time dengan ESP32, Mosquitto MQTT, AWS EC2, Laravel, serta model prediksi Python dan proyeksi bisnis TAM/SAM/SOM.",
+        impact: "Mendukung validasi kelayakan solusi agroteknologi bagi pemilik gudang jagung."
+      },
+      {
+        title: "Website Sekolah Interaktif",
+        category: "Web Development",
+        year: "2025",
+        role: "Web Developer",
+        image: "web sekolah.jpeg",
+        problem: "Calon pendaftar kesulitan mengenal profil dan fasilitas sekolah tanpa harus berkunjung langsung.",
+        process: "Membangun website sekolah interaktif menggunakan HTML, CSS, dan PHP.",
+        impact: "Menghadirkan 9 fitur interaktif agar calon pendaftar dapat mengeksplorasi profil dan fasilitas sekolah secara daring."
+      }
+    ];
+
+    const container = document.getElementById("projectsContainer");
+    container.innerHTML = PROJECTS.map((p, idx) => `
+      <div class="col-md-6 col-lg-4">
+        <div class="project-card-custom" onclick="showProject(${idx})">
+          <div class="project-thumb-custom">
+            <img src="${p.image}" alt="${p.title}">
+          </div>
+          <div class="p-3 d-flex justify-content-between align-items-center">
+            <div>
+              <small class="text-info fw-semibold">${p.category} • ${p.year}</small>
+              <h5 class="mb-0 mt-1">${p.title}</h5>
+            </div>
+            <i class="bi bi-arrow-right-circle fs-4 text-info"></i>
+          </div>
+        </div>
+      </div>
+    `).join("");
+
+    window.showProject = function(idx) {
+      const p = PROJECTS[idx];
+      document.getElementById("modalCat").textContent = p.category;
+      document.getElementById("modalTitle").textContent = p.title;
+      document.getElementById("modalMeta").innerHTML = `<span class="badge bg-primary me-2">${p.year}</span><span class="badge bg-secondary">${p.role}</span>`;
+      document.getElementById("modalProblem").textContent = p.problem;
+      document.getElementById("modalProcess").textContent = p.process;
+      document.getElementById("modalImpact").textContent = p.impact;
+      new bootstrap.Modal(document.getElementById("projectModal")).show();
+    };
+
+    document.getElementById("copyEmailBtn").onclick = () => {
+      navigator.clipboard.writeText("wijayaamin33@gmail.com");
+      const btn = document.getElementById("copyEmailBtn");
+      btn.innerHTML = '<i class="bi bi-check2 me-1"></i> Email Disalin';
+      setTimeout(() => { btn.innerHTML = '<i class="bi bi-clipboard me-1"></i> Salin Email'; }, 2000);
+    };
+  </script>
+</body>
+
+</html>
