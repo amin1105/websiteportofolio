@@ -1,0 +1,1117 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Muhammad Amin — IoT & Smart Systems Developer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #2563EB;
+      --primary-dark: #1D4ED8;
+      --primary-soft: rgba(37, 99, 235, 0.1);
+      --bg: #FFFFFF;
+      --surface: #F8FAFC;
+      --text: #0F172A;
+      --muted: #64748B;
+      --border: #E2E8F0;
+      --dark-banner: #0F172A;
+      --radius: 16px;
+      --shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+    h1, h2, h3, h4, .font-heading { font-family: 'Poppins', sans-serif; }
+    .font-hand { font-family: 'Caveat', cursive; }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+    button { font-family: inherit; cursor: pointer; border: none; background: none; }
+
+    .container {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    .section { padding: 88px 0; }
+    .section-alt { background: var(--surface); }
+    .text-primary { color: var(--primary); }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 24px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: all 0.25s ease;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 8px 20px -6px var(--primary);
+    }
+    .btn-primary:hover { background: var(--primary-dark); transform: translateY(-2px); }
+    .btn-outline {
+      border: 1.5px solid var(--border);
+      background: #fff;
+      color: var(--text);
+    }
+    .btn-outline:hover { border-color: var(--primary); color: var(--primary); transform: translateY(-2px); }
+
+    /* Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 76px;
+      gap: 16px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-logo {
+      width: 42px; height: 42px;
+      border-radius: 12px;
+      background: var(--primary);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 1.05rem;
+    }
+    .brand-text strong { display: block; font-size: 0.98rem; line-height: 1.2; }
+    .brand-text span { font-size: 0.78rem; color: var(--muted); }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--muted);
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--primary); }
+    .nav-actions { display: flex; align-items: center; gap: 12px; }
+    .hamburger { display: none; font-size: 1.5rem; padding: 6px; color: var(--text); }
+
+    /* Hero */
+    .hero { padding: 72px 0 88px; }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 48px;
+      align-items: center;
+    }
+    .hero-hello {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+    .hero-title {
+      font-size: clamp(2.2rem, 4.5vw, 3.4rem);
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 10px;
+    }
+    .hero-role {
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+    .hero-tagline {
+      font-size: 1.02rem;
+      color: var(--muted);
+      max-width: 560px;
+      margin-bottom: 28px;
+    }
+    .hero-cta { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 28px; }
+    .social-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .social-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--text);
+      transition: all 0.2s;
+    }
+    .social-pill:hover { border-color: var(--primary); color: var(--primary); }
+
+    .hero-visual { position: relative; display: flex; justify-content: center; }
+    .hero-blob {
+      position: relative;
+      width: 340px;
+      max-width: 100%;
+      aspect-ratio: 1 / 1.08;
+      border-radius: 32px;
+      background: var(--primary-soft);
+      border: 2px solid var(--primary);
+      padding: 14px;
+      box-shadow: var(--shadow);
+    }
+    .hero-photo-box {
+      width: 100%;
+      height: 100%;
+      border-radius: 22px;
+      overflow: hidden;
+      background: #E2E8F0;
+      display: grid;
+      place-items: center;
+      color: var(--muted);
+      text-align: center;
+      padding: 20px;
+    }
+    .hero-photo-box img { width: 100%; height: 100%; object-fit: cover; }
+    .hand-note {
+      position: absolute;
+      bottom: -22px;
+      right: -10px;
+      background: #fff;
+      border: 1px solid var(--border);
+      padding: 8px 16px;
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+      font-size: 1.35rem;
+      color: var(--primary);
+      transform: rotate(-3deg);
+    }
+
+    /* Section Header */
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 20px;
+      margin-bottom: 40px;
+      flex-wrap: wrap;
+    }
+    .section-head h2 { font-size: clamp(1.7rem, 3vw, 2.2rem); font-weight: 700; }
+    .section-head p { color: var(--muted); max-width: 540px; margin-top: 6px; }
+
+    /* Skills */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .skill-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+    .skill-card:hover { transform: translateY(-4px); border-color: var(--primary); }
+    .skill-top { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
+    .skill-icon {
+      width: 46px; height: 46px;
+      border-radius: 12px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-family: 'Poppins', sans-serif;
+      flex-shrink: 0;
+    }
+    .skill-card h3 { font-size: 1.05rem; }
+    .skill-cat { font-size: 0.82rem; color: var(--muted); }
+    .skill-bar-wrap { margin-top: 12px; }
+    .skill-bar-bg {
+      height: 8px;
+      background: var(--surface);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .skill-bar-fill {
+      height: 100%;
+      background: var(--primary);
+      border-radius: 999px;
+    }
+    .hidden { display: none !important; }
+
+    /* About */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: 48px;
+      align-items: center;
+    }
+    .about-photo {
+      aspect-ratio: 4 / 4.3;
+      border-radius: 24px;
+      overflow: hidden;
+      background: #E2E8F0;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      display: grid;
+      place-items: center;
+      color: var(--muted);
+      text-align: center;
+      padding: 20px;
+    }
+    .about-photo img { width: 100%; height: 100%; object-fit: cover; }
+    .badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+    .about-text { color: var(--muted); margin: 16px 0 28px; }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+    .stat-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+    }
+    .stat-box strong {
+      display: block;
+      font-family: 'Poppins', sans-serif;
+      font-size: 1.5rem;
+      color: var(--primary);
+    }
+    .stat-box span { font-size: 0.82rem; color: var(--muted); }
+
+    /* Projects */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+    .project-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: transform 0.25s ease, border-color 0.25s ease;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+    }
+    .project-card:hover { transform: translateY(-5px); border-color: var(--primary); }
+    .project-thumb {
+      aspect-ratio: 16 / 10;
+      background: #E2E8F0;
+      display: grid;
+      place-items: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      text-align: center;
+      padding: 12px;
+      overflow: hidden;
+    }
+    .project-thumb img { width: 100%; height: 100%; object-fit: cover; }
+    .project-body {
+      padding: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex: 1;
+    }
+    .project-cat { font-size: 0.78rem; color: var(--primary); font-weight: 600; margin-bottom: 4px; }
+    .project-title { font-size: 1rem; font-weight: 700; }
+    .project-arrow {
+      width: 36px; height: 36px;
+      border-radius: 10px;
+      background: var(--surface);
+      display: grid;
+      place-items: center;
+      color: var(--primary);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    /* Experience Timeline */
+    .timeline { display: grid; gap: 20px; }
+    .exp-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+    .exp-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .exp-head h3 { font-size: 1.1rem; }
+    .exp-org { color: var(--primary); font-weight: 600; font-size: 0.92rem; }
+    .exp-year {
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--surface);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .exp-bullets { padding-left: 20px; color: var(--muted); }
+    .exp-bullets li { margin-bottom: 6px; }
+
+    /* Certifications */
+    .certs-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+    .cert-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+    .cert-year { font-size: 0.78rem; font-weight: 700; color: var(--primary); margin-bottom: 6px; }
+    .cert-card h3 { font-size: 0.98rem; margin-bottom: 6px; }
+    .cert-issuer { font-size: 0.84rem; color: var(--muted); }
+
+    /* CTA Banner */
+    .cta-banner {
+      background: var(--dark-banner);
+      color: #fff;
+      border-radius: 24px;
+      padding: 56px 40px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .cta-banner::after {
+      content: "";
+      position: absolute;
+      width: 240px; height: 240px;
+      border-radius: 50%;
+      background: var(--primary);
+      opacity: 0.18;
+      top: -80px; right: -80px;
+    }
+    .cta-banner h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); margin-bottom: 12px; }
+    .cta-banner p { color: #CBD5E1; max-width: 540px; margin: 0 auto 24px; }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 36px 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.6);
+      display: none;
+      place-items: center;
+      padding: 20px;
+      z-index: 200;
+    }
+    .modal-backdrop.open { display: grid; }
+    .modal {
+      background: #fff;
+      border-radius: 20px;
+      max-width: 680px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 28px;
+      position: relative;
+      box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25);
+    }
+    .modal-close {
+      position: absolute;
+      top: 18px; right: 18px;
+      width: 34px; height: 34px;
+      border-radius: 10px;
+      background: var(--surface);
+      font-weight: 700;
+    }
+    .modal-meta { display: flex; gap: 10px; flex-wrap: wrap; margin: 10px 0 18px; }
+    .modal-block { margin-bottom: 14px; }
+    .modal-block strong { display: block; font-size: 0.85rem; color: var(--primary); margin-bottom: 2px; }
+
+    /* Edit Mode UI */
+    .edit-fab {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      z-index: 300;
+      background: var(--dark-banner);
+      color: #fff;
+      padding: 12px 18px;
+      border-radius: 999px;
+      font-weight: 600;
+      box-shadow: 0 12px 28px rgba(0,0,0,0.22);
+    }
+    .edit-panel {
+      position: fixed;
+      bottom: 78px;
+      right: 22px;
+      z-index: 300;
+      width: 340px;
+      max-width: calc(100vw - 44px);
+      max-height: 75vh;
+      overflow-y: auto;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.18);
+      display: none;
+    }
+    .edit-panel.open { display: block; }
+    .edit-panel h4 { font-size: 0.98rem; margin-bottom: 10px; }
+    .edit-group { margin-bottom: 14px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+    .edit-group label { display: block; font-size: 0.8rem; font-weight: 600; margin-bottom: 6px; color: var(--muted); }
+    .edit-input {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.85rem;
+      margin-bottom: 8px;
+    }
+    .edit-btn-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .btn-sm {
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+    .btn-sm.primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+    [contenteditable="true"] {
+      outline: 2px dashed var(--primary);
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .projects-grid, .certs-grid { grid-template-columns: repeat(2, 1fr); }
+      .skills-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 768px) {
+      .nav-links, .nav-actions .btn { display: none; }
+      .nav-links.open {
+        display: flex;
+        flex-direction: column;
+        position: absolute;
+        top: 76px; left: 0; right: 0;
+        background: #fff;
+        padding: 20px 24px;
+        border-bottom: 1px solid var(--border);
+      }
+      .hamburger { display: block; }
+      .hero-grid, .about-grid { grid-template-columns: 1fr; }
+      .skills-grid, .projects-grid, .certs-grid, .stats-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="container nav-inner">
+      <a href="#home" class="brand">
+        <div class="brand-logo" id="brandInitials">MA</div>
+        <div class="brand-text">
+          <strong data-editable="name">Muhammad Amin</strong>
+          <span data-editable="role">IoT & Smart Systems Developer</span>
+        </div>
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#portfolio">Portfolio</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a id="downloadCvBtn" href="#" target="_blank" class="btn btn-primary">Download CV</a>
+        <button class="hamburger" id="hamburgerBtn" aria-label="Menu">☰</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section id="home" class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="hero-hello">Hello, I'm</div>
+        <h1 class="hero-title">
+          <span data-editable="firstName">Muhammad</span>
+          <span class="text-primary" data-editable="lastName">Amin</span>
+        </h1>
+        <div class="hero-role" data-editable="role">IoT & Smart Systems Developer</div>
+        <p class="hero-tagline" data-editable="tagline">
+          Mahasiswa Informatika (IPK 4.00/4.00) yang berfokus pada pengembangan sistem IoT, Machine Learning, dan backend cloud real-time. Berpengalaman membangun solusi pemantauan multi-sensor berbasis ESP32, Python, dan AWS EC2 untuk lingkungan dan pertanian.
+        </p>
+        <div class="hero-cta">
+          <a href="#portfolio" class="btn btn-primary">Lihat Karya</a>
+          <a href="#contact" class="btn btn-outline">Hubungi Saya</a>
+        </div>
+        <div class="social-row" id="heroSocials"></div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-blob">
+          <div class="hero-photo-box" id="heroPhotoBox">
+            <span>Foto Profil<br><small>[Upload melalui Mode Edit]</small></span>
+          </div>
+          <div class="hand-note font-hand" data-editable="handNote">Building Smart Systems</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills" class="section section-alt">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2>Skills & Tools</h2>
+          <p data-editable="skillsDesc">Teknologi inti yang saya gunakan untuk merancang perangkat keras IoT, model AI, dan sistem web real-time.</p>
+        </div>
+        <button class="btn btn-outline" id="toggleBarsBtn">Sembunyikan Level</button>
+      </div>
+      <div class="skills-grid" id="skillsGrid"></div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="section">
+    <div class="container about-grid">
+      <div class="about-photo" id="aboutPhotoBox">
+        <span>Foto Kedua<br><small>[Upload melalui Mode Edit]</small></span>
+      </div>
+      <div>
+        <span class="badge" data-editable="aboutBadge">Mahasiswa Informatika • IPK 4.00/4.00</span>
+        <h2 data-editable="aboutTitle">Menggabungkan Hardware IoT, AI, dan Cloud untuk Solusi Nyata</h2>
+        <p class="about-text" data-editable="aboutText">
+          Saya adalah mahasiswa S1 Informatika di Institut Teknologi & Bisnis PalcomTech Palembang (Angkatan 2024 – Perkiraan Lulus 2027). Saya terbiasa merancang sistem pemantauan real-time berbasis multi-sensor, logika fuzzy, dan cloud AWS EC2, serta terlatih menyampaikan konsep teknis secara sederhana melalui pengalaman mengajar Matematika/IPA dan mendirikan ekstrakurikuler Taekwondo.
+        </p>
+        <div class="stats-grid" id="statsGrid"></div>
+        <a href="#contact" class="btn btn-primary">Ajak Kerja Sama</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURED PROJECTS -->
+  <section id="portfolio" class="section section-alt">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2>Featured Projects</h2>
+          <p>Klik kartu proyek untuk melihat detail masalah, proses, tools, dan dampaknya.</p>
+        </div>
+      </div>
+      <div class="projects-grid" id="projectsGrid"></div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience" class="section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2>Experience & Leadership</h2>
+          <p>Pengalaman organisasi, kepemimpinan, dan pengajaran.</p>
+        </div>
+      </div>
+      <div class="timeline" id="experienceList"></div>
+    </div>
+  </section>
+
+  <!-- CERTIFICATIONS -->
+  <section id="certifications" class="section section-alt">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2>Sertifikasi & Prestasi</h2>
+          <p>Pelatihan teknis dan pencapaian non-akademik.</p>
+        </div>
+      </div>
+      <div class="certs-grid" id="certsGrid"></div>
+    </div>
+  </section>
+
+  <!-- CTA BANNER -->
+  <section id="contact" class="section">
+    <div class="container">
+      <div class="cta-banner">
+        <h2 data-editable="ctaTitle">Punya proyek atau lowongan?</h2>
+        <p data-editable="ctaDesc">Terbuka untuk kolaborasi proyek IoT, Smart Systems, Machine Learning, maupun kesempatan magang.</p>
+        <a id="ctaEmailBtn" href="mailto:wijayaamin33@gmail.com" class="btn btn-primary">Hubungi via Email</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container footer-inner">
+      <div class="brand">
+        <div class="brand-logo" id="footerInitials">MA</div>
+        <div>
+          <strong data-editable="name">Muhammad Amin</strong>
+          <div style="font-size:0.8rem;">© <span id="currentYear"></span> All rights reserved.</div>
+        </div>
+      </div>
+      <div class="social-row" id="footerSocials"></div>
+    </div>
+  </footer>
+
+  <!-- PROJECT DETAIL MODAL -->
+  <div class="modal-backdrop" id="projectModal">
+    <div class="modal">
+      <button class="modal-close" id="closeModalBtn">✕</button>
+      <div class="project-cat" id="modalCat"></div>
+      <h2 id="modalTitle"></h2>
+      <div class="modal-meta" id="modalMeta"></div>
+      <div class="modal-block"><strong>Masalah</strong><p id="modalProblem"></p></div>
+      <div class="modal-block"><strong>Proses & Tools</strong><p id="modalProcess"></p></div>
+      <div class="modal-block"><strong>Dampak & Angka</strong><p id="modalImpact"></p></div>
+      <div id="modalLinkWrap" style="margin-top:16px;"></div>
+    </div>
+  </div>
+
+  <!-- EDIT MODE FLOATING BUTTON & PANEL -->
+  <button class="edit-fab" id="editToggleBtn">✎ Edit</button>
+  <div class="edit-panel" id="editPanel">
+    <h4>Mode Edit Portofolio</h4>
+    <div class="edit-group">
+      <label>Warna Utama</label>
+      <input type="color" id="colorPicker" class="edit-input" style="height:38px;padding:2px;" />
+      <label>Link Download CV (Google Drive / PDF)</label>
+      <input type="text" id="cvLinkInput" class="edit-input" placeholder="https://..." />
+      <label>Email Kontak</label>
+      <input type="email" id="emailInput" class="edit-input" />
+    </div>
+    <div class="edit-group">
+      <label>Upload Foto Profil (Hero)</label>
+      <input type="file" id="heroPhotoInput" accept="image/*" class="edit-input" />
+      <label>Upload Foto Kedua (About)</label>
+      <input type="file" id="aboutPhotoInput" accept="image/*" class="edit-input" />
+    </div>
+    <div class="edit-group">
+      <label>Tambah Data Cepat</label>
+      <div class="edit-btn-row">
+        <button class="btn-sm" id="addSkillBtn">+ Skill</button>
+        <button class="btn-sm" id="addProjectBtn">+ Proyek</button>
+        <button class="btn-sm" id="addExpBtn">+ Pengalaman</button>
+        <button class="btn-sm" id="addCertBtn">+ Sertifikat</button>
+      </div>
+    </div>
+    <div class="edit-btn-row">
+      <button class="btn-sm primary" id="saveDataBtn">Simpan</button>
+      <button class="btn-sm" id="resetDataBtn">Reset</button>
+      <button class="btn-sm" id="exportJsonBtn">Export JSON</button>
+      <label class="btn-sm" style="cursor:pointer;">
+        Import JSON <input type="file" id="importJsonInput" accept=".json" style="display:none;" />
+      </label>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // DATA PORTOFOLIO (EDIT BAGIAN INI UNTUK MENGUBAH ISI TANPA MENYENTUH DESAIN)
+    // =========================================================================
+    const DEFAULT_DATA = {
+      primaryColor: "#2563EB",
+      initials: "MA",
+      firstName: "Muhammad",
+      lastName: "Amin",
+      name: "Muhammad Amin",
+      role: "IoT & Smart Systems Developer",
+      handNote: "Building Smart Systems",
+      tagline: "Mahasiswa Informatika (IPK 4.00/4.00) yang berfokus pada pengembangan sistem IoT, Machine Learning, dan backend cloud real-time. Berpengalaman membangun solusi pemantauan multi-sensor berbasis ESP32, Python, dan AWS EC2 untuk lingkungan dan pertanian.",
+      email: "wijayaamin33@gmail.com",
+      cvLink: "[isi nanti: link Google Drive / PDF CV]",
+      heroPhoto: "profile.jpeg",
+      aboutPhoto: "profile.jpeg",
+      showSkillBars: true,
+      socials: [
+        { label: "LinkedIn", url: "https://linkedin.com/in/muhammad-amin" },
+        { label: "WhatsApp", url: "https://wa.me/62895383189955" },
+        { label: "GitHub", url: "[isi nanti]" },
+        { label: "Email", url: "mailto:wijayaamin33@gmail.com" }
+      ],
+      skillsDesc: "Teknologi inti yang saya gunakan untuk merancang perangkat keras IoT, model AI, dan sistem web real-time.",
+      skills: [
+        { icon: "IoT", name: "ESP32 & Multi-Sensor", category: "Hardware & Embedded (DHT22, MQ Series)", level: 90 },
+        { icon: "PY", name: "Python & FastAPI", category: "Backend & Data Processing", level: 88 },
+        { icon: "AI", name: "Machine Learning & Fuzzy", category: "Fuzzy Tsukamoto & Prediksi", level: 85 },
+        { icon: "WEB", name: "Laravel, PHP & SQL", category: "Full-Stack Web Development", level: 85 },
+        { icon: "CLD", name: "AWS EC2 & MQTT", category: "Cloud Computing & Mosquitto", level: 82 },
+        { icon: "UI", name: "HTML & CSS", category: "Front-End Web", level: 85 }
+      ],
+      aboutBadge: "Mahasiswa Informatika • IPK 4.00/4.00",
+      aboutTitle: "Menggabungkan Hardware IoT, AI, dan Cloud untuk Solusi Nyata",
+      aboutText: "Saya adalah mahasiswa S1 Informatika di Institut Teknologi & Bisnis PalcomTech Palembang (Angkatan 2024 – Perkiraan Lulus 2027). Saya terbiasa merancang sistem pemantauan real-time berbasis multi-sensor, logika fuzzy, dan cloud AWS EC2, serta terlatih menyampaikan konsep teknis secara sederhana melalui pengalaman mengajar Matematika/IPA dan mendirikan ekstrakurikuler Taekwondo.",
+      stats: [
+        { value: "4.00", label: "IPK / 4.00" },
+        { value: "3", label: "Proyek Utama" },
+        { value: "30+", label: "Siswa & Anggota Dibina" }
+      ],
+      projects: [
+        {
+          title: "S-HABITAT",
+          category: "IoT & Fuzzy Logic",
+          year: "2026",
+          role: "Founder / Full-Stack & IoT Developer",
+          image: "",
+          problem: "Pemilik kos kesulitan memantau kelayakan huni ruangan secara otomatis dan real-time.",
+          process: "Merancang sistem penilaian kelayakan huni menggunakan ESP32, DHT22, Sensor MQ Series, Fuzzy Tsukamoto, serta backend Python & FastAPI.",
+          impact: "Memantau kondisi ruangan otomatis berbasis 5 sensor dengan klasifikasi status real-time (akurasi uji: [isi nanti]).",
+          link: "[isi nanti]"
+        },
+        {
+          title: "GrainbreathAI",
+          category: "IoT, ML & Cloud",
+          year: "2026",
+          role: "Founder / Full-Stack & IoT Developer",
+          image: "",
+          problem: "Petani dan pemilik gudang membutuhkan pemantauan suhu serta kelembapan untuk menjaga kualitas simpan jagung.",
+          process: "Mengembangkan sistem monitoring real-time dengan ESP32, Mosquitto MQTT, AWS EC2, Laravel, serta model prediksi Python dan proyeksi bisnis TAM/SAM/SOM.",
+          impact: "Mendukung validasi kelayakan solusi agroteknologi bagi pemilik gudang jagung (jumlah perangkat/akurasi prediksi: [isi nanti]).",
+          link: "[isi nanti]"
+        },
+        {
+          title: "Website Sekolah Interaktif",
+          category: "Web Development",
+          year: "2025",
+          role: "Web Developer",
+          image: "",
+          problem: "Calon pendaftar kesulitan mengenal profil dan fasilitas sekolah tanpa harus berkunjung langsung.",
+          process: "Membangun website sekolah interaktif menggunakan HTML, CSS, dan PHP.",
+          impact: "Menghadirkan 9 fitur interaktif agar calon pendaftar dapat mengeksplorasi profil dan fasilitas sekolah secara daring.",
+          link: "[isi nanti]"
+        }
+      ],
+      experiences: [
+        {
+          role: "Pendiri & Pelatih",
+          org: "Ekstrakurikuler Taekwondo Tingkat SMA",
+          year: "2020 - Sekarang",
+          bullets: [
+            "Mendirikan ekstrakurikuler Taekwondo tingkat SMA dengan kurikulum latihan terstruktur untuk membina fisik dan kedisiplinan 15 anggota aktif.",
+            "Melatih teknik bela diri dan kepemimpinan secara rutin melalui evaluasi berkala untuk kesiapan ujian kenaikan tingkat bagi 14 peserta didik."
+          ]
+        },
+        {
+          role: "Tutor Privat Matematika & IPA",
+          org: "Tingkat SMP",
+          year: "2024 - Sekarang",
+          bullets: [
+            "Membimbing 15 siswa kelas 7 dan 8 SMP dalam pembelajaran Matematika dan IPA menggunakan modul belajar terstruktur.",
+            "Melaksanakan sesi pembelajaran berdurasi 3 jam per pertemuan selama 1 semester untuk meningkatkan pemahaman konsep dan hasil evaluasi."
+          ]
+        }
+      ],
+      certifications: [
+        { name: "Bootcamp Machine Learning", issuer: "PalComTech Eduhub", year: "2026" },
+        { name: "Belajar Machine Learning untuk Pemula", issuer: "Dicoding Indonesia", year: "2026" },
+        { name: "Spec-Driven Development dengan Kiro", issuer: "Dicoding Indonesia", year: "2026" },
+        { name: "Pemegang Tingkat Sabuk Hitam Taekwondo", issuer: "Taekwondo", year: "-" }
+      ],
+      ctaTitle: "Punya proyek atau lowongan?",
+      ctaDesc: "Terbuka untuk kolaborasi proyek IoT, Smart Systems, Machine Learning, maupun kesempatan magang."
+    };
+
+    const STORAGE_KEY = "portfolio_muhammad_amin_v1";
+    let data = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null") || structuredClone(DEFAULT_DATA);
+    let editMode = false;
+
+    function applyTheme() {
+      document.documentElement.style.setProperty("--primary", data.primaryColor);
+      document.documentElement.style.setProperty("--primary-soft", data.primaryColor + "1A");
+    }
+
+    function renderAll() {
+      applyTheme();
+      document.getElementById("currentYear").textContent = new Date().getFullYear();
+      document.getElementById("brandInitials").textContent = data.initials;
+      document.getElementById("footerInitials").textContent = data.initials;
+      document.getElementById("downloadCvBtn").href = data.cvLink.startsWith("http") ? data.cvLink : "#";
+      document.getElementById("ctaEmailBtn").href = "mailto:" + data.email;
+
+      document.querySelectorAll("[data-editable]").forEach(el => {
+        const key = el.getAttribute("data-editable");
+        if (data[key] !== undefined) el.textContent = data[key];
+      });
+
+      // Photos
+      const heroBox = document.getElementById("heroPhotoBox");
+      heroBox.innerHTML = data.heroPhoto
+        ? `<img src="${data.heroPhoto}" alt="Foto Profil">`
+        : `<span>Foto Profil<br><small>[Upload melalui Mode Edit]</small></span>`;
+
+      const aboutBox = document.getElementById("aboutPhotoBox");
+      aboutBox.innerHTML = data.aboutPhoto
+        ? `<img src="${data.aboutPhoto}" alt="Foto About">`
+        : `<span>Foto Kedua<br><small>[Upload melalui Mode Edit]</small></span>`;
+
+      // Socials
+      const socialHtml = data.socials.map(s =>
+        `<a class="social-pill" href="${s.url}" target="_blank" rel="noopener">${s.label}</a>`
+      ).join("");
+      document.getElementById("heroSocials").innerHTML = socialHtml;
+      document.getElementById("footerSocials").innerHTML = socialHtml;
+
+      // Skills
+      document.getElementById("toggleBarsBtn").textContent = data.showSkillBars ? "Sembunyikan Level" : "Tampilkan Level";
+      document.getElementById("skillsGrid").innerHTML = data.skills.map((s, i) => `
+        <div class="skill-card">
+          <div class="skill-top">
+            <div class="skill-icon">${s.icon}</div>
+            <div>
+              <h3>${s.name}</h3>
+              <div class="skill-cat">${s.category}</div>
+            </div>
+          </div>
+          <div class="skill-bar-wrap ${data.showSkillBars ? "" : "hidden"}">
+            <div class="skill-bar-bg"><div class="skill-bar-fill" style="width:${s.level}%"></div></div>
+          </div>
+          ${editMode ? `<button class="btn-sm" style="margin-top:10px;" onclick="deleteItem('skills', ${i})">Hapus</button>` : ""}
+        </div>
+      `).join("");
+
+      // Stats
+      document.getElementById("statsGrid").innerHTML = data.stats.map(st => `
+        <div class="stat-box"><strong>${st.value}</strong><span>${st.label}</span></div>
+      `).join("");
+
+      // Projects
+      document.getElementById("projectsGrid").innerHTML = data.projects.map((p, i) => `
+        <div class="project-card" onclick="openProjectModal(${i})">
+          <div class="project-thumb">
+            ${p.image ? `<img src="${p.image}" alt="${p.title}">` : `<span>Gambar Proyek<br><small>[Placeholder]</small></span>`}
+          </div>
+          <div class="project-body">
+            <div>
+              <div class="project-cat">${p.category} • ${p.year}</div>
+              <div class="project-title">${p.title}</div>
+            </div>
+            <div class="project-arrow">→</div>
+          </div>
+        </div>
+      `).join("");
+
+      // Experience
+      document.getElementById("experienceList").innerHTML = data.experiences.map((e, i) => `
+        <div class="exp-card">
+          <div class="exp-head">
+            <div>
+              <h3>${e.role}</h3>
+              <div class="exp-org">${e.org}</div>
+            </div>
+            <span class="exp-year">${e.year}</span>
+          </div>
+          <ul class="exp-bullets">${e.bullets.map(b => `<li>${b}</li>`).join("")}</ul>
+          ${editMode ? `<button class="btn-sm" style="margin-top:10px;" onclick="deleteItem('experiences', ${i})">Hapus</button>` : ""}
+        </div>
+      `).join("");
+
+      // Certifications
+      document.getElementById("certsGrid").innerHTML = data.certifications.map((c, i) => `
+        <div class="cert-card">
+          <div class="cert-year">${c.year}</div>
+          <h3>${c.name}</h3>
+          <div class="cert-issuer">${c.issuer}</div>
+          ${editMode ? `<button class="btn-sm" style="margin-top:10px;" onclick="deleteItem('certifications', ${i})">Hapus</button>` : ""}
+        </div>
+      `).join("");
+
+      // Sync Edit Inputs
+      document.getElementById("colorPicker").value = data.primaryColor;
+      document.getElementById("cvLinkInput").value = data.cvLink;
+      document.getElementById("emailInput").value = data.email;
+    }
+
+    window.deleteItem = function(key, idx) {
+      data[key].splice(idx, 1);
+      renderAll();
+    };
+
+    window.openProjectModal = function(idx) {
+      const p = data.projects[idx];
+      document.getElementById("modalCat").textContent = p.category;
+      document.getElementById("modalTitle").textContent = p.title;
+      document.getElementById("modalMeta").innerHTML = `<span class="badge">${p.year}</span><span class="badge">${p.role}</span>`;
+      document.getElementById("modalProblem").textContent = p.problem;
+      document.getElementById("modalProcess").textContent = p.process;
+      document.getElementById("modalImpact").textContent = p.impact;
+      document.getElementById("modalLinkWrap").innerHTML = p.link && p.link.startsWith("http")
+        ? `<a href="${p.link}" target="_blank" class="btn btn-primary">Lihat Proyek</a>`
+        : `<small style="color:var(--muted);">Link proyek: ${p.link || "[isi nanti]"}</small>`;
+      document.getElementById("projectModal").classList.add("open");
+    };
+
+    document.getElementById("closeModalBtn").onclick = () => document.getElementById("projectModal").classList.remove("open");
+    document.getElementById("projectModal").onclick = (e) => {
+      if (e.target.id === "projectModal") document.getElementById("projectModal").classList.remove("open");
+    };
+
+    document.getElementById("hamburgerBtn").onclick = () => document.getElementById("navLinks").classList.toggle("open");
+    document.getElementById("toggleBarsBtn").onclick = () => {
+      data.showSkillBars = !data.showSkillBars;
+      renderAll();
+    };
+
+    // Edit Mode Controls
+    document.getElementById("editToggleBtn").onclick = () => {
+      editMode = !editMode;
+      document.getElementById("editPanel").classList.toggle("open", editMode);
+      document.getElementById("editToggleBtn").textContent = editMode ? "✓ Selesai Edit" : "✎ Edit";
+      document.querySelectorAll("[data-editable]").forEach(el => {
+        el.contentEditable = editMode ? "true" : "false";
+      });
+      renderAll();
+    };
+
+    document.querySelectorAll("[data-editable]").forEach(el => {
+      el.addEventListener("input", () => {
+        const key = el.getAttribute("data-editable");
+        data[key] = el.textContent.trim();
+      });
+    });
+
+    document.getElementById("colorPicker").oninput = (e) => { data.primaryColor = e.target.value; applyTheme(); };
+    document.getElementById("cvLinkInput").oninput = (e) => { data.cvLink = e.target.value; };
+    document.getElementById("emailInput").oninput = (e) => { data.email = e.target.value; };
+
+    function handleImageUpload(inputId, key) {
+      document.getElementById(inputId).onchange = (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => { data[key] = reader.result; renderAll(); };
+        reader.readAsDataURL(file);
+      };
+    }
+    handleImageUpload("heroPhotoInput", "heroPhoto");
+    handleImageUpload("aboutPhotoInput", "aboutPhoto");
+
+    document.getElementById("addSkillBtn").onclick = () => {
+      const name = prompt("Nama Skill / Tool:");
+      if (!name) return;
+      data.skills.push({ icon: name.slice(0,3).toUpperCase(), name, category: prompt("Kategori:") || "Tools", level: 80 });
+      renderAll();
+    };
+    document.getElementById("addProjectBtn").onclick = () => {
+      const title = prompt("Nama Proyek:");
+      if (!title) return;
+      data.projects.push({
+        title,
+        category: prompt("Kategori:") || "IoT / Web",
+        year: prompt("Tahun:") || "2026",
+        role: prompt("Peran:") || "Developer",
+        image: "",
+        problem: prompt("Masalah:") || "[isi nanti]",
+        process: prompt("Proses & Tools:") || "[isi nanti]",
+        impact: prompt("Dampak & Angka:") || "[isi nanti]",
+        link: "[isi nanti]"
+      });
+      renderAll();
+    };
+    document.getElementById("addExpBtn").onclick = () => {
+      const role = prompt("Jabatan:");
+      if (!role) return;
+      data.experiences.push({
+        role,
+        org: prompt("Organisasi:") || "-",
+        year: prompt("Tahun:") || "2026",
+        bullets: [prompt("Pencapaian utama:") || "[isi nanti]"]
+      });
+      renderAll();
+    };
+    document.getElementById("addCertBtn").onclick = () => {
+      const name = prompt("Nama Sertifikat / Prestasi:");
+      if (!name) return;
+      data.certifications.push({ name, issuer: prompt("Penyelenggara:") || "-", year: prompt("Tahun:") || "2026" });
+      renderAll();
+    };
+
+    document.getElementById("saveDataBtn").onclick = () => {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+      alert("Perubahan disimpan di browser!");
+    };
+    document.getElementById("resetDataBtn").onclick = () => {
+      if (!confirm("Reset semua data ke awal?")) return;
+      localStorage.removeItem(STORAGE_KEY);
+      data = structuredClone(DEFAULT_DATA);
+      renderAll();
+    };
+    document.getElementById("exportJsonBtn").onclick = () => {
+      const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "portfolio-data.json";
+      a.click();
+    };
+    document.getElementById("importJsonInput").onchange = (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try { data = JSON.parse(reader.result); renderAll(); alert("Data berhasil diimpor!"); }
+        catch { alert("File JSON tidak valid."); }
+      };
+      reader.readAsText(file);
+    };
+
+    renderAll();
+  </script>
+</body>
+</html>
