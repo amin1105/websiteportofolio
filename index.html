@@ -104,6 +104,26 @@
     .stat-box-custom small {
       color: #cbd5e1;
     }
+
+    /* Responsive adjustments for Tablet & Mobile */
+    @media (max-width: 1199px) {
+      .header .logo .sitename { font-size: 0.95rem; }
+      .header .btn-sm { padding: 6px 12px !important; font-size: 0.8rem; }
+    }
+    @media (max-width: 991px) {
+      .section { padding: 60px 0; }
+      .hero-content { text-align: center; }
+      .hero-actions, .hero .social-links { justify-content: center; }
+      .hero-image .image-wrapper { max-width: 340px; margin: 0 auto; }
+    }
+    @media (max-width: 575px) {
+      .section { padding: 48px 0; }
+      .header .logo .sitename { display: none; }
+      .hero-image .image-wrapper { max-width: 280px; }
+      .floating-elements { display: none; }
+      #contact .p-5 { padding: 28px 20px !important; }
+      #contact .btn { width: 100%; }
+    }
   </style>
 </head>
 
