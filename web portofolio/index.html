@@ -580,7 +580,7 @@
         <li><a href="#contact">Contact</a></li>
       </ul>
       <div class="nav-actions">
-        <a id="downloadCvBtn" href="#" target="_blank" class="btn btn-primary">Download CV</a>
+        <a id="downloadCvBtn" href="CV_Muhammad_Amin_IoT_Smart_Systems_Developer.docx" download="CV_Muhammad_Amin_IoT_Smart_Systems_Developer.docx" class="btn btn-primary">Download CV</a>
         <button class="hamburger" id="hamburgerBtn" aria-label="Menu">☰</button>
       </div>
     </div>
@@ -693,7 +693,10 @@
       <div class="cta-banner">
         <h2 data-editable="ctaTitle">Punya proyek atau lowongan?</h2>
         <p data-editable="ctaDesc">Terbuka untuk kolaborasi proyek IoT, Smart Systems, Machine Learning, maupun kesempatan magang.</p>
-        <a id="ctaEmailBtn" href="mailto:wijayaamin33@gmail.com" class="btn btn-primary">Hubungi via Email</a>
+        <div style="display:flex;justify-content:center;gap:14px;flex-wrap:wrap;position:relative;z-index:1;">
+          <a id="ctaEmailBtn" href="mailto:wijayaamin33@gmail.com" class="btn btn-primary">Hubungi via Email</a>
+          <a id="ctaWaBtn" href="https://wa.me/62895383189955" target="_blank" rel="noopener" class="btn btn-outline" style="background:rgba(255,255,255,0.08);color:#fff;border-color:rgba(255,255,255,0.28);">Hubungi via WhatsApp</a>
+        </div>
       </div>
     </div>
   </section>
@@ -777,7 +780,8 @@
       handNote: "Building Smart Systems",
       tagline: "Mahasiswa Informatika (IPK 4.00/4.00) yang berfokus pada pengembangan sistem IoT, Machine Learning, dan backend cloud real-time. Berpengalaman membangun solusi pemantauan multi-sensor berbasis ESP32, Python, dan AWS EC2 untuk lingkungan dan pertanian.",
       email: "wijayaamin33@gmail.com",
-      cvLink: "[isi nanti: link Google Drive / PDF CV]",
+      whatsapp: "62895383189955",
+      cvLink: "CV_Muhammad_Amin_IoT_Smart_Systems_Developer.docx",
       heroPhoto: "profile.jpeg",
       aboutPhoto: "profile.jpeg",
       showSkillBars: true,
@@ -883,8 +887,18 @@
       document.getElementById("currentYear").textContent = new Date().getFullYear();
       document.getElementById("brandInitials").textContent = data.initials;
       document.getElementById("footerInitials").textContent = data.initials;
-      document.getElementById("downloadCvBtn").href = data.cvLink.startsWith("http") ? data.cvLink : "#";
+      const cvBtn = document.getElementById("downloadCvBtn");
+      const cvHref = data.cvLink && !data.cvLink.startsWith("[isi nanti") ? data.cvLink : "#";
+      cvBtn.href = cvHref;
+      if (cvHref !== "#" && !cvHref.startsWith("http")) {
+        cvBtn.setAttribute("download", cvHref.split("/").pop());
+        cvBtn.removeAttribute("target");
+      } else {
+        cvBtn.removeAttribute("download");
+        cvBtn.setAttribute("target", "_blank");
+      }
       document.getElementById("ctaEmailBtn").href = "mailto:" + data.email;
+      document.getElementById("ctaWaBtn").href = "https://wa.me/" + (data.whatsapp || "62895383189955").replace(/[^0-9]/g, "");
 
       document.querySelectorAll("[data-editable]").forEach(el => {
         const key = el.getAttribute("data-editable");
