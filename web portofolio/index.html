@@ -694,7 +694,8 @@
         <h2 data-editable="ctaTitle">Punya proyek atau lowongan?</h2>
         <p data-editable="ctaDesc">Terbuka untuk kolaborasi proyek IoT, Smart Systems, Machine Learning, maupun kesempatan magang.</p>
         <div style="display:flex;justify-content:center;gap:14px;flex-wrap:wrap;position:relative;z-index:1;">
-          <a id="ctaEmailBtn" href="mailto:wijayaamin33@gmail.com" class="btn btn-primary">Hubungi via Email</a>
+          <a id="ctaEmailBtn" href="https://mail.google.com/mail/?view=cm&to=wijayaamin33@gmail.com" target="_blank" rel="noopener" class="btn btn-primary">Kirim Email (Gmail)</a>
+          <button id="copyEmailBtn" type="button" class="btn btn-outline" style="background:rgba(255,255,255,0.08);color:#fff;border-color:rgba(255,255,255,0.28);">Salin Email</button>
           <a id="ctaWaBtn" href="https://wa.me/62895383189955" target="_blank" rel="noopener" class="btn btn-outline" style="background:rgba(255,255,255,0.08);color:#fff;border-color:rgba(255,255,255,0.28);">Hubungi via WhatsApp</a>
         </div>
       </div>
@@ -897,7 +898,7 @@
         cvBtn.removeAttribute("download");
         cvBtn.setAttribute("target", "_blank");
       }
-      document.getElementById("ctaEmailBtn").href = "mailto:" + data.email;
+      document.getElementById("ctaEmailBtn").href = "https://mail.google.com/mail/?view=cm&to=" + encodeURIComponent(data.email);
       document.getElementById("ctaWaBtn").href = "https://wa.me/" + (data.whatsapp || "62895383189955").replace(/[^0-9]/g, "");
 
       document.querySelectorAll("[data-editable]").forEach(el => {
@@ -1015,6 +1016,13 @@
     document.getElementById("closeModalBtn").onclick = () => document.getElementById("projectModal").classList.remove("open");
     document.getElementById("projectModal").onclick = (e) => {
       if (e.target.id === "projectModal") document.getElementById("projectModal").classList.remove("open");
+    };
+
+    document.getElementById("copyEmailBtn").onclick = () => {
+      navigator.clipboard.writeText(data.email);
+      const btn = document.getElementById("copyEmailBtn");
+      btn.textContent = "✓ Email Disalin";
+      setTimeout(() => { btn.textContent = "Salin Email"; }, 2000);
     };
 
     document.getElementById("hamburgerBtn").onclick = () => document.getElementById("navLinks").classList.toggle("open");
